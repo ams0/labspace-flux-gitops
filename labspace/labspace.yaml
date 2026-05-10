@@ -1,25 +1,39 @@
 metadata:
-  id: ${REPO_OWNER}/${REPO_NAME}
-  sourceRepo: github.com/${REPO_OWNER}/${REPO_NAME}
-  contentVersion: abcd123 # Will be filled in during CI
+  id: flux-gitops
+  sourceRepo: github.com/ams0/labspace-flux-gitops
+  contentVersion: 1.0.0
 
-title: Labspace starter
-description: |
-  A basic template for creating a Labspace, including all of the boilerplate needed to write and publish a Labspace.
+title: GitOps with Flux
+description: Bootstrap Flux into a Gitea repo, sync apps with Kustomization and HelmRelease, automate image updates, and wire up event notifications — all on a real k3s cluster.
 
 sections:
-  - title: Introduction
-    contentPath: 01-introduction.md
-  - title: Main Content 1
-    contentPath: 02-main-content.md
-  - title: Conclusion
-    contentPath: 03-conclusion.md
+  - title: Welcome to GitOps
+    contentPath: 01-welcome.md
+  - title: Bootstrap Flux
+    contentPath: 02-bootstrap.md
+  - title: Sync Your First App
+    contentPath: 03-first-sync.md
+  - title: Helm Releases
+    contentPath: 04-helm-releases.md
+  - title: Image Update Automation
+    contentPath: 05-image-automation.md
+  - title: Notifications & Wrap-up
+    contentPath: 06-notifications.md
 
-# Services are used to add default tabs in the Labspace interface.
-# The IDE will always be present as a service, but you can add additional services as needed.
-# Icon values come from https://fonts.google.com/icons/
 services:
-  - id: app
-    url: http://localhost:3000
-    title: App
-    icon: anchor
+  - id: gitea
+    title: Gitea
+    url: http://git.dockerlabs.xyz
+    icon: account_tree
+  - id: website
+    title: Website
+    url: http://website.dockerlabs.xyz
+    icon: web
+  - id: podinfo
+    title: Podinfo
+    url: http://podinfo.dockerlabs.xyz
+    icon: insights
+  - id: traefik
+    title: Traefik
+    url: http://localhost:8080
+    icon: hub
